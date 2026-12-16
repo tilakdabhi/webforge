@@ -1,0 +1,16 @@
+{
+  "name": "inspect",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Study how reference websites are built (for inspiration only, respect each site's terms and copyright).",
+  "scripts": {
+    "tokens": "dembrandt",
+    "crawl": "node scripts/crawl.mjs",
+    "save": "node scripts/save-page.mjs"
+  },
+  "dependencies": {
+    "@mendable/firecrawl-js": "4.60.1",
+    "dembrandt": "0.48.0"
+  }
+}

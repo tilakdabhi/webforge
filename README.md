@@ -1,159 +1,50 @@
-# Turborepo starter
+# WebForge
 
-This Turborepo starter is maintained by the Turborepo core team.
+One repo for the whole website workflow: **research → inspect → design → build → test → secure → hand over**.
+Every tool is installed as a package or CI step, so they all work on the same project.
 
-## Using this example
-
-Run the following command:
-
-```sh
-npx create-turbo@latest
+```
+apps/
+  web/      Main website: Next.js 16, Tailwind CSS 4, shadcn/ui, Motion, Geist font,
+            Supabase (Postgres) + Drizzle ORM, Better Auth, Sentry
+  docs/     Handover docs site: Astro Starlight with Mermaid diagrams
+  slides/   Handover deck: Slidev, exports to PDF and PPTX
+tools/
+  inspect/  Reverse engineering reference sites: dembrandt, Firecrawl, monolith (+ MCP servers in .mcp.json)
+research/   Excalidraw sketches and Mermaid user flows
+.github/    CI (Biome, Vitest, Playwright, Lighthouse) and Security (Gitleaks, Trivy, OWASP ZAP)
 ```
 
-## What's inside?
+## Quick start
 
-This Turborepo includes the following packages/apps:
-
-### Apps and Packages
-
-- `docs`: a [Next.js](https://nextjs.org/) app
-- `web`: another [Next.js](https://nextjs.org/) app
-- `@repo/ui`: a stub React component library shared by both `web` and `docs` applications
-- `@repo/eslint-config`: `eslint` configurations (includes `@next/eslint-plugin-next` and `eslint-config-prettier`)
-- `@repo/typescript-config`: `tsconfig.json`s used throughout the monorepo
-
-Each package/app is 100% [TypeScript](https://www.typescriptlang.org/).
-
-### Utilities
-
-This Turborepo has some additional tools already setup for you:
-
-- [TypeScript](https://www.typescriptlang.org/) for static type checking
-- [ESLint](https://eslint.org/) for code linting
-- [Prettier](https://prettier.io) for code formatting
-
-### Build
-
-To build all apps and packages, run the following command:
-
-With [global `turbo`](https://turborepo.dev/docs/getting-started/installation#global-installation) installed (recommended):
-
-```sh
-cd my-turborepo
-turbo build
+```bash
+corepack enable                     # gives you pnpm
+pnpm install
+cp apps/web/.env.example apps/web/.env.local   # fill in Supabase + auth values
+pnpm db:push                        # create tables in Supabase
+pnpm dev                            # web :3000 · docs :4321 · slides :3030
 ```
 
-Without global `turbo`, use your package manager:
+## Every command
 
-```sh
-cd my-turborepo
-npx turbo build
-pnpm exec turbo build
-pnpm exec turbo build
-```
+| Stage                    | Tool(s)                                                                                                                                                                                                                                                                                                                                      | Command                                                                              |
+| ------------------------ | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------ |
+| Research & flows         | [Excalidraw](https://github.com/excalidraw/excalidraw), [Mermaid](https://github.com/mermaid-js/mermaid)                                                                                                                                                                                                                                     | see `research/README.md`                                                             |
+| Inspect a reference site | [dembrandt](https://github.com/dembrandt/dembrandt), [Firecrawl](https://github.com/firecrawl/firecrawl), [monolith](https://github.com/Y2Z/monolith), [httpx](https://github.com/projectdiscovery/httpx), [mitmproxy](https://github.com/mitmproxy/mitmproxy), [chrome-devtools-mcp](https://github.com/ChromeDevTools/chrome-devtools-mcp) | `pnpm inspect:tokens <url>` · `pnpm inspect:crawl <url>` · `pnpm inspect:save <url>` |
+| Fonts, color, style      | [Geist](https://github.com/vercel/geist-font), [Tailwind CSS](https://github.com/tailwindlabs/tailwindcss) (OKLCH tokens)                                                                                                                                                                                                                    | edit `apps/web/src/app/globals.css`                                                  |
+| UI / UX                  | [shadcn/ui](https://github.com/shadcn-ui/ui), [Radix](https://github.com/radix-ui/primitives), [Motion](https://github.com/motiondivision/motion)                                                                                                                                                                                            | `cd apps/web && pnpm dlx shadcn@latest add dialog`                                   |
+| Build                    | [Next.js](https://github.com/vercel/next.js), [Supabase](https://github.com/supabase/supabase), [Drizzle](https://github.com/drizzle-team/drizzle-orm), [Better Auth](https://github.com/better-auth/better-auth)                                                                                                                            | `pnpm dev` · `pnpm build`                                                            |
+| Lint & format            | [Biome](https://github.com/biomejs/biome)                                                                                                                                                                                                                                                                                                    | `pnpm lint` · `pnpm format`                                                          |
+| Unit tests               | [Vitest](https://github.com/vitest-dev/vitest) + Testing Library                                                                                                                                                                                                                                                                             | `pnpm test`                                                                          |
+| End-to-end tests         | [Playwright](https://github.com/microsoft/playwright) (desktop + mobile)                                                                                                                                                                                                                                                                     | `pnpm test:e2e`                                                                      |
+| Performance & a11y       | [Lighthouse CI](https://github.com/GoogleChrome/lighthouse-ci)                                                                                                                                                                                                                                                                               | `pnpm lighthouse`                                                                    |
+| Error monitoring         | [Sentry](https://github.com/getsentry/sentry)                                                                                                                                                                                                                                                                                                | set `NEXT_PUBLIC_SENTRY_DSN`                                                         |
+| Security                 | [Gitleaks](https://github.com/gitleaks/gitleaks), [Trivy](https://github.com/aquasecurity/trivy), [OWASP ZAP](https://github.com/zaproxy/zaproxy), [OWASP Cheat Sheets](https://github.com/OWASP/CheatSheetSeries), security headers in `next.config.ts`                                                                                     | runs in GitHub Actions on every push                                                 |
+| Handover docs            | [Starlight](https://github.com/withastro/starlight)                                                                                                                                                                                                                                                                                          | `pnpm --filter docs dev`                                                             |
+| Handover deck            | [Slidev](https://github.com/slidevjs/slidev)                                                                                                                                                                                                                                                                                                 | `pnpm slides:export` (PDF + PPTX)                                                    |
 
-You can build a specific package by using a [filter](https://turborepo.dev/docs/crafting-your-repository/running-tasks#using-filters):
+## Reverse engineering: use responsibly
 
-With [global `turbo`](https://turborepo.dev/docs/getting-started/installation#global-installation) installed:
-
-```sh
-turbo build --filter=docs
-```
-
-Without global `turbo`:
-
-```sh
-npx turbo build --filter=docs
-pnpm exec turbo build --filter=docs
-pnpm exec turbo build --filter=docs
-```
-
-### Develop
-
-To develop all apps and packages, run the following command:
-
-With [global `turbo`](https://turborepo.dev/docs/getting-started/installation#global-installation) installed (recommended):
-
-```sh
-cd my-turborepo
-turbo dev
-```
-
-Without global `turbo`, use your package manager:
-
-```sh
-cd my-turborepo
-npx turbo dev
-pnpm exec turbo dev
-pnpm exec turbo dev
-```
-
-You can develop a specific package by using a [filter](https://turborepo.dev/docs/crafting-your-repository/running-tasks#using-filters):
-
-With [global `turbo`](https://turborepo.dev/docs/getting-started/installation#global-installation) installed:
-
-```sh
-turbo dev --filter=web
-```
-
-Without global `turbo`:
-
-```sh
-npx turbo dev --filter=web
-pnpm exec turbo dev --filter=web
-pnpm exec turbo dev --filter=web
-```
-
-### Remote Caching
-
-> [!TIP]
-> Vercel Remote Cache is free for all plans. Get started today at [vercel.com](https://vercel.com/signup?utm_source=remote-cache-sdk&utm_campaign=free_remote_cache).
-
-Turborepo can use a technique known as [Remote Caching](https://turborepo.dev/docs/core-concepts/remote-caching) to share cache artifacts across machines, enabling you to share build caches with your team and CI/CD pipelines.
-
-By default, Turborepo will cache locally. To enable Remote Caching you will need an account with Vercel. If you don't have an account you can [create one](https://vercel.com/signup?utm_source=turborepo-examples), then enter the following commands:
-
-With [global `turbo`](https://turborepo.dev/docs/getting-started/installation#global-installation) installed (recommended):
-
-```sh
-cd my-turborepo
-turbo login
-```
-
-Without global `turbo`, use your package manager:
-
-```sh
-cd my-turborepo
-npx turbo login
-pnpm exec turbo login
-pnpm exec turbo login
-```
-
-This will authenticate the Turborepo CLI with your [Vercel account](https://vercel.com/docs/concepts/personal-accounts/overview).
-
-Next, you can link your Turborepo to your Remote Cache by running the following command from the root of your Turborepo:
-
-With [global `turbo`](https://turborepo.dev/docs/getting-started/installation#global-installation) installed:
-
-```sh
-turbo link
-```
-
-Without global `turbo`:
-
-```sh
-npx turbo link
-pnpm exec turbo link
-pnpm exec turbo link
-```
-
-## Useful Links
-
-Learn more about the power of Turborepo:
-
-- [Tasks](https://turborepo.dev/docs/crafting-your-repository/running-tasks)
-- [Caching](https://turborepo.dev/docs/crafting-your-repository/caching)
-- [Remote Caching](https://turborepo.dev/docs/core-concepts/remote-caching)
-- [Filtering](https://turborepo.dev/docs/crafting-your-repository/running-tasks#using-filters)
-- [Configuration Options](https://turborepo.dev/docs/reference/configuration)
-- [CLI Usage](https://turborepo.dev/docs/reference/command-line-reference)
+The `tools/inspect` tools are for learning and inspiration. Don't copy another site's branding,
+images, text or code as-is. Check each site's terms and `robots.txt`, and only intercept traffic
+or run security scans against sites you own or have permission to test.

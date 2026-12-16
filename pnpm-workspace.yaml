@@ -1,3 +1,10 @@
 packages:
   - "apps/*"
-  - "packages/*"
+  - "tools/*"
+
+onlyBuiltDependencies:
+  - "@sentry/cli"
+  - esbuild
+  - sharp
+  - unrs-resolver
+  - "@biomejs/biome"

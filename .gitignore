@@ -36,3 +36,9 @@ yarn-error.log*
 # Misc
 .DS_Store
 *.pem
+
+# Astro / Slidev / QA
+.astro
+.lighthouseci
+test-results
+playwright-report
