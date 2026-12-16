@@ -3,6 +3,9 @@ updates:
   - package-ecosystem: npm
     directory: /
     schedule: { interval: weekly }
+    # Wait 2 days before proposing a new release (supply-chain safety, and pnpm's
+    # minimumReleaseAge rejects versions younger than 1 day).
+    cooldown: { default-days: 2 }
     groups:
       all: { patterns: ["*"] }
   - package-ecosystem: github-actions
