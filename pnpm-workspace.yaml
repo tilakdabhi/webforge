@@ -11,8 +11,3 @@ onlyBuiltDependencies:
 
 overrides:
   dompurify: ^3.5.0
-
-# Newer pnpm versions (used by Dependabot) refuse packages published in the last few days,
-# which breaks updates while this lockfile holds fresh releases. The same delay is applied
-# where it matters, on new update proposals, via `cooldown` in .github/dependabot.yml.
-minimumReleaseAge: 0
