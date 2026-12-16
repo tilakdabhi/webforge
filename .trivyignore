@@ -1,0 +1,5 @@
+# image-size DoS via crafted image buffers. Only used by pptxgenjs inside the local Slidev
+# exporter (apps/slides), never in the deployed website. No fixed version is compatible with
+# pptxgenjs 4 yet; remove these lines once pptxgenjs ships with image-size >= 2.0.3.
+CVE-2025-71329
+CVE-2025-71330
