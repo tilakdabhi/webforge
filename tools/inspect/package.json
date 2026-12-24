@@ -10,7 +10,7 @@
     "save": "node scripts/save-page.mjs"
   },
   "dependencies": {
-    "@mendable/firecrawl-js": "4.60.1",
-    "dembrandt": "0.48.0"
+    "@mendable/firecrawl-js": "4.61.0",
+    "dembrandt": "0.49.0"
   }
 }
