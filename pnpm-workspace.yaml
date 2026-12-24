@@ -11,3 +11,4 @@ onlyBuiltDependencies:
 
 overrides:
   dompurify: ^3.5.0
+  domutils: ^4.1.0
